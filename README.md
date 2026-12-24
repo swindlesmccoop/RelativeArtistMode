@@ -50,7 +50,7 @@ If your desktop lets you remember the choice, it'll start silently from then on,
 
 #### KDE Plasma
 
-On KDE Plasma, you need to turn on the pen and mouse cursor sync option in `System Settings` > `Drawing Tablet`, then log out and back in. If you want to set it manually in your `~/.config/kcminputrc`, enable `SyncWithMouse=true` under `[Tablet]`. Without it, KWin keeps a separate cursor for the pen and for the mouse, and the pen never moves the real mouse pointer. This means the next mouse movement continues from wherever the mouse last was, so the cursor and brush outline jump back and forth when you switch between the two. The plugin logs a warning on startup if it sees this setting is off.
+On KDE Plasma, you need to turn on the pen and mouse cursor sync option in `System Settings` > `Drawing Tablet`, then log out and back in. If you want to set it manually in your `~/.config/kcminputrc`, enable `SyncWithMouse=true` under `[Tablet]`. Without it, KWin keeps a separate cursor for the pen and for the mouse, and the pen never moves the real mouse pointer. This means the next mouse movement continues from wherever the mouse last was, so the cursor and brush outline jump back and forth when you switch between the two. This happens with every `Cursor sync` option, not just `Screen cast`. If this setting is off, the plugin logs a warning whenever it starts and shows a desktop notification once per daemon run.
 
 #### Troubleshooting
 

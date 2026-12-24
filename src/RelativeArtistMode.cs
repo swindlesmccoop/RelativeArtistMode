@@ -63,6 +63,8 @@ namespace RelativeArtist
             var target = (RelativeArtistPointer)Pointer;
             target.KeepInProximity = settings.KeepInProximity;
 
+            KdeCursorSyncWarning.Check();
+
             if (settings.CursorSync == RelativeArtistSettings.CursorSyncMouse)
                 mouseTracker = new MouseTracker(delta => target.MoveBy(delta * settings.MouseSpeed));
             else if (settings.CursorSync == RelativeArtistSettings.CursorSyncScreenCast)
