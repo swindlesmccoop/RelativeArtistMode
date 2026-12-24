@@ -48,6 +48,16 @@ On KDE, note that Plasma turns on Do Not Disturb by itself whenever any screen s
 
 If your desktop lets you remember the choice, it'll start silently from then on, since the plugin saves the portal's restore token in `~/.config/OpenTabletDriver/RelativeArtist/`. KDE and GNOME both support this. wlroots-based compositors (Sway, Hyprland, etc.) have been hit or miss with cursor metadata, so if the pen still jumps after using your mouse there, use `Mouse tracking` instead.
 
+#### KDE Plasma
+
+On KDE Plasma, you need to turn on the pen and mouse cursor sync option in `System Settings` > `Drawing Tablet`, then log out and back in. If you want to set it manually in your `~/.config/kcminputrc`, enable `SyncWithMouse=true` under `[Tablet]`. Without it, KWin keeps a separate cursor for the pen and for the mouse, and the pen never moves the real mouse pointer. This means the next mouse movement continues from wherever the mouse last was, so the cursor and brush outline jump back and forth when you switch between the two. The plugin logs a warning on startup if it sees this setting is off.
+
+#### Troubleshooting
+
+- The cursor teleports between the pen and the mouse's old position (KDE): see above, this is KWin's `SyncWithMouse` setting and not the plugin
+- The pen pulls the cursor back while you move the mouse with the pen still hovering: known limitation, since a hovering pen reports every 6-8 ms and the resume after a gap in pen reports never gets the chance to happen. Lift the pen out of range before using the mouse, or turn off `Keep cursor visible when lifted`
+- GNOME and other compositors: untested, so they might split pen and mouse cursors the same way, and you may see the same jumping
+
 ### Mouse tracking
 
 This one doesn't need any permission, but it only stays in sync if pointer acceleration is disabled (the flat profile in your desktop's mouse settings), because the plugin has no way of knowing how your compositor accelerates the cursor. Make sure the setting actually applied to the mouse you use, since some desktops keep separate settings per device. Anything else that moves the cursor (a touchpad, an app warping the pointer, etc.) also won't be picked up.
